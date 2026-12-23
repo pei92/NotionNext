@@ -64,9 +64,21 @@ test('buildSecurityHeaders emits HSTS, nosniff, Referrer-Policy, XFO, and strips
   assert.match(headers, /Content-Security-Policy: default-src 'self'; frame-ancestors 'none'/)
 })
 
-test('starter llms.txt references Creem and 4 curated offerings cleanly', () => {
+test('starter llms.txt references Creem and 6 curated offerings cleanly', () => {
   const txt = buildLlmsTxt('starter', 'https://starter.tangly1024.com')
-  assert.match(txt, /4 款严选标准化数字商品/)
+  assert.match(txt, /6 款严选标准化数字商品/)
+  assert.match(txt, /\$149/)
+  assert.match(txt, /\$19\/月/)
   assert.match(txt, /Creem 自动化履约模板/)
+  assert.doesNotMatch(txt, /Lemon Squeezy/i)
+})
+
+test('docs llms.txt emits NotionNext manual portal links without blog fallback or Lemon Squeezy copy', () => {
+  const txt = buildLlmsTxt('docs', 'https://docs.tangly1024.com')
+  assert.match(txt, /NotionNext 官方帮助手册/)
+  assert.match(txt, /https:\/\/docs\.tangly1024\.com\//)
+  assert.match(txt, /https:\/\/notionnext\.tangly1024\.com/)
+  assert.match(txt, /https:\/\/starter\.tangly1024\.com/)
+  assert.doesNotMatch(txt, /Blog Matrix/i)
   assert.doesNotMatch(txt, /Lemon Squeezy/i)
 })
